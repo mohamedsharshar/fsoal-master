@@ -476,7 +476,7 @@ class EnrollmentController extends Controller
 
 
         $response = $client->request('POST', 'https://secure.telr.com/gateway/order.json', [
-            'body' => ,
+            'body' => json_encode($body),
             'headers' => [
                 'Content-Type' => 'application/json',
                 'accept' => 'application/json',

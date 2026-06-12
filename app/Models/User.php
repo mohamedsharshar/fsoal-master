@@ -34,6 +34,10 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
     use SoftDeletes;
     // use HasSuperAdmin;
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin') || $this->role_id === self::SUPER_ADMIN;
+    }
     protected $translatable = ['about', 'feedback', 'headline', 'bio'];
     // // Role ID constants'pick_your_stage' => 'اختر المرحلة الدراسية',
     public const SUPER_ADMIN = 1;
@@ -256,10 +260,10 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
     public function canAccessPanel($panel): bool
     {
         $userCanAccess = match ($panel->getId()) {
-            'A_ms_admin' => in_array($this->role_id, [self::SUPER_ADMIN, self::ADMIN]),
-            'Teacher' => $this->role_id === self::TEACHER,
-            'Student' => $this->role_id === self::STUDENT,
-            'Parent' => $this->role_id === self::PARENT,
+            'A_ms_admin', 'adminpanel', 'admin' => in_array($this->role_id, [self::SUPER_ADMIN, self::ADMIN]),
+            'teacher', 'Teacher' => $this->role_id === self::TEACHER,
+            'student', 'Student' => $this->role_id === self::STUDENT,
+            'parent', 'Parent' => $this->role_id === self::PARENT,
             default => false,
         };
 
@@ -284,14 +288,7 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
 
     public function subjects()
     {
-        return $this->hasManyThrough(
-            Subject::class,
-            UserCurriculumSubject::class,
-            'user_id',
-            'id',
-            'id',
-            'subject_id'
-        )->distinct();
+        return $this->belongsToMany(Subject::class, 'user_subjects');
     }
 
     public function langs()

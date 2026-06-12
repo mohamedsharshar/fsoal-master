@@ -3,7 +3,7 @@
 return [
 
     'resources' => [
-        'PermissionResource' => \Modules\Adminpanel\Filament\Resources\PermissionResource::class,
+        'PermissionResource' => \Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource::class,
         'RoleResource' => \Modules\Adminpanel\Filament\Resources\RoleResource::class,
     ],
 

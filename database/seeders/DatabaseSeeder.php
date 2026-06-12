@@ -9,6 +9,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(\Modules\Admin\Database\Seeders\AdminDatabaseSeeder::class);
+        $this->call(DefaultUsersSeeder::class);
         $this->call(SubscriptionPlanSeeder::class);
         $this->call(SubjectSeeder::class);
         $this->call(StageSeeder::class);
