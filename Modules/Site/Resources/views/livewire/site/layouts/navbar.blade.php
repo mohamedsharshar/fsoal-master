@@ -10,7 +10,7 @@
                     <div class="header-one-wrapper">
                         <div class="left-side-header">
                             <a href="{{ route('home') }}" class="logo-area">
-                                <img src="{{ asset('uploads/logo-icon.png') }}" alt="logo" />
+                                <img src="{{ asset('site/assets/images/logo.png') }}" alt="logo" />
                             </a>
 
                             <div class="main-nav-one">
@@ -708,7 +708,7 @@
         <div class="mobile-menu-main">
             <nav class="nav-main mainmenu-nav">
                 <a href="{{ route('home') }}" class="logo-area">
-                    <img src="{{ asset('uploads/logo-icon.png') }}" alt="logo" />
+                    <img src="{{ asset('site/assets/images/logo.png') }}" alt="logo" />
                 </a>
 
                 <ul class="mainmenu metismenu" id="mobile-menu-active">
