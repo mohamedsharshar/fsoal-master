@@ -1,0 +1,11 @@
+{
+    "name": "Adminpanel",
+    "alias": "adminpanel",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Adminpanel\\Providers\\AdminpanelServiceProvider"
+    ],
+    "files": []
+}

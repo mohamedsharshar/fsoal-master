@@ -1,0 +1,18 @@
+{
+    "Admin": true,
+    "Lmodule": true,
+    "Userauth": true,
+    "Community": true,
+    "Communication": true,
+    "Adminpanel": true,
+    "Booking": true,
+    "Competition": true,
+    "Notification": true,
+    "Payment": true,
+    "Userprofile": true,
+    "Site": true,
+    "Teacher": true,
+    "Student": true,
+    "Parent": true,
+    "Api": true
+}

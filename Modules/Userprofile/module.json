@@ -1,0 +1,11 @@
+{
+    "name": "userprofile",
+    "alias": "userprofile",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\userprofile\\Providers\\userprofileServiceProvider"
+    ],
+    "files": []
+}

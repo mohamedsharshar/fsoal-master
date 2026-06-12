@@ -1,0 +1,1188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;
+
+/* ============================================
+   AdminLTE 3 Style for Filament Dashboard
+   Complete Redesign
+   ============================================ */
+
+/* Import AdminLTE Font */
+/* @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap'); */
+
+/* CSS Variables - AdminLTE 3 Color Scheme */
+:root {
+    --adminlte-blue: #007bff;
+    --adminlte-indigo: #6610f2;
+    --adminlte-purple: rgba(122, 87, 217, 1);
+    --adminlte-pink: #e83e8c;
+    --adminlte-red: #dc3545;
+    --adminlte-orange: #fd7e14;
+    --adminlte-yellow: #ffc107;
+    --adminlte-green: #28a745;
+    --adminlte-teal: #20c997;
+    --adminlte-cyan: #17a2b8;
+    --adminlte-white: #fff;
+    --adminlte-gray: #6c757d;
+    --adminlte-gray-dark: #343a40;
+    --sidebar-dark-bg: #343a40;
+    --sidebar-dark-hover: rgba(255, 255, 255, .1);
+    --sidebar-dark-active: #007bff;
+    --sidebar-dark-color: #c2c7d0;
+    --navbar-bg: #ffffff;
+    --navbar-border: #dee2e6;
+    --body-bg: #f4f6f9;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body,
+.fi-body {
+    background-color: var(--body-bg) !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: #212529 !important;
+}
+
+/* ============================================
+   MAIN LAYOUT WRAPPER
+   ============================================ */
+.fi-layout {
+    display: flex !important;
+    min-height: 100vh !important;
+}
+
+/* ============================================
+   TOP NAVBAR - EXACT ADMINLTE STYLE
+   ============================================ */
+.fi-topbar,
+header.fi-topbar,
+.fi-topbar>div {
+    background-color: var(--navbar-bg) !important;
+    border-bottom: 1px solid var(--navbar-border) !important;
+    height: 57px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .08) !important;
+}
+
+/* Navbar Inner Container */
+.fi-topbar nav,
+.fi-topbar>div>div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 0 1rem !important;
+}
+
+/* Hamburger Menu Button - AdminLTE Style */
+.fi-topbar button[aria-label*="menu"],
+.fi-topbar button[aria-label*="Menu"],
+.fi-sidebar-open-button,
+button[data-sidebar-toggle],
+.fi-topbar [role="button"]:first-child {
+    background-color: transparent !important;
+    border: none !important;
+    color: #495057 !important;
+    font-size: 1.25rem !important;
+    padding: 0.5rem 0.75rem !important;
+    margin-right: 0.5rem !important;
+    cursor: pointer !important;
+    border-radius: 0.25rem !important;
+    transition: background-color 0.3s ease !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+
+/* Sidebar Icons */
+.fi-sidebar-item-icon,
+.fi-sidebar-item svg:first-child,
+.fi-sidebar-item a>svg:first-child {
+    width: 24px !important;
+    height: 24px !important;
+    margin-right: 0.75rem !important;
+    opacity: 0.8 !important;
+}
+
+/** icons size **/
+.text-xs {
+    /* font-size: 0.75rem
+    /* line-height: 1rem; */
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+}
+
+.fi-sidebar-item-button {
+    color: rgba(52, 64, 84, 1) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-button {
+    background-color: rgba(122, 87, 217, 0.12) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    color: rgba(52, 64, 84, 1) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: rgba(52, 64, 84, 1) !important;
+}
+
+
+
+/* Sidebar Item Label */
+.fi-sidebar-item-label {
+    flex: 1 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: rgba(52, 64, 84, 1) !important;
+}
+
+
+.filament-body {
+    display: flex;
+    min-height: 100vh;
+}
+
+.filament-sidebar,
+.filament-main {
+    flex: 1;
+    /* يخليهم يتمددوا مع بعض */
+    min-height: 100vh;
+    height: auto;
+}
+
+
+.fi-sidebar-item-icon {
+    color: rgba(52, 64, 84, 1) !important;
+    font-size: 50px !important;
+
+}
+
+.fi-sidebar-group-icon {
+    color: rgba(52, 64, 84, 1) !important;
+    font-size: 50px !important;
+
+}
+
+.fi-sidebar-group-label {
+    color: rgba(52, 64, 84, 1) !important;
+    /* font-size: 50px !important; */
+
+}
+
+/***sidebar scroll   ***/
+
+
+.fi-sidebar-item-grouped-border {
+    visibility: hidden;
+    width: 0px;
+}
+
+.fi-sidebar-group:has(.fi-sidebar-group-collapse-button:not(.-rotate-180)) .fi-sidebar-group-button {
+    background-color: #8366ff;
+    color: white;
+    border-radius: 0.75rem;
+}
+
+.fi-sidebar-group:has(.fi-sidebar-group-collapse-button:not(.-rotate-180)) .fi-sidebar-group-button * {
+    color: white !important;
+}
+
+/* .fi-sidebar-group:not(:has(.fi-sidebar-group-collapse-button.-rotate-180)) {
+    background-color: #8366ff;
+    color: white;
+} */
+
+.fi-sidebar-nav,
+.fi-sidebar-header {
+    /* box-shadow: -15px 0px 0px 0px #6c757d !important; */
+    box-shadow: -8px 0 12px -8px rgba(108, 117, 125, 0.6);
+    border-radius: 0px 0px 0px 0px !important;
+    background: var(--adminlte-white) !important;
+
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    scrollbar-color: #b0d5f5 #f4f4f5 !important;
+}
+
+
+.fi-sidebar-item-button:hover {
+    background-color: rgba(122, 87, 217, 0.12);
+    border-radius: 10px !important;
+    transition: background-color 0.3s ease !important;
+    /* color: #fff !important; */
+}
+
+.fi-sidebar-item-button:hover .fi-badge {
+    background-color: rgb(165, 187, 230) !important;
+    border-radius: 10px !important;
+    transition: background-color 0.3s ease !important;
+    color: #fff !important;
+}
+
+
+
+
+
+/* Active/current sidebar item */
+.fi-sidebar .fi-sidebar-item [aria-current="page"],
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button {
+    background-color: #e6f0ff;
+    /* soft blue pill */
+    color: var(--adminlte-purple);
+    /* text color */
+    border-radius: 0.75rem;
+    /* rounded-xl */
+}
+
+/* Make sure label text inherits the active color */
+.fi-sidebar .fi-sidebar-item [aria-current="page"] .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    color: inherit;
+    font-weight: 700;
+    /* bold for emphasis */
+}
+
+/* Active icon color and size */
+.fi-sidebar .fi-sidebar-item [aria-current="page"] .fi-icon,
+.fi-sidebar .fi-sidebar-item [aria-current="page"] svg,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active svg {
+
+    width: 22px;
+    height: 22px;
+}
+
+/* Accent bar to the right in RTL, left in LTR */
+.fi-sidebar .fi-sidebar-item [aria-current="page"],
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button {
+    position: relative;
+}
+
+html:not([dir="rtl"]) .fi-sidebar .fi-sidebar-item [aria-current="page"]::before,
+html:not([dir="rtl"]) .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -8px;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 9999px;
+
+}
+
+Hover for non-active items
+/* .fi-sidebar .fi-sidebar-item .fi-sidebar-item-button:hover {
+    background-color: #f1f5ff;
+} */
+
+/* Focus-visible */
+.fi-sidebar .fi-sidebar-item .fi-sidebar-item-button:focus-visible {
+    background-color: #eef2ff;
+    outline: 2px solid #c7d2fe;
+    /* optional focus ring */
+    outline-offset: 2px;
+}
+
+/* Dark mode variants */
+.dark .fi-sidebar .fi-sidebar-item [aria-current="page"],
+.dark .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button {
+    background-color: rgba(75, 58, 245, 0.15);
+    color: #7e87da;
+}
+
+.dark .fi-sidebar .fi-sidebar-item .fi-sidebar-item-button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.fi-tabs {
+    width: 100%;
+    justify-content: space-between;
+    background-color: rgba(227, 240, 240, 1);
+
+}
+
+.fi-tabs .fi-tabs-item {
+    width: 100%;
+}
+
+/* 🔹 Active Tab */
+.fi-tabs .fi-tabs-item.fi-active,
+.fi-tabs .fi-tabs-item[aria-selected="true"] {
+    background-color: #ffffff !important;
+    /* solid green */
+    /* border: 1px solid #10b981 !important; */
+    /* green border */
+    /* color: #000 !important; */
+    /* white text */
+    font-weight: 600 !important;
+    border-radius: 0.5rem !important;
+}
+
+.fi-tabs .fi-tabs-item.fi-active .fi-tabs-item-label,
+.fi-tabs .fi-tabs-item[aria-selected="true"] .fi-tabs-item-label {
+    color: #374151 !important;
+}
+
+/* 🔹 Inactive Tabs */
+.fi-tabs .fi-tabs-item:not(.fi-active) {
+    /* background-color: #f9fafb !important; */
+    /* light gray */
+    /* border: 1px solid #e5e7eb !important; */
+    /* gray border */
+    color: #374151 !important;
+    /* gray text */
+    border-radius: 0.5rem !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+/* Inactive tab labels */
+.fi-tabs .fi-tabs-item:not(.fi-active) .fi-tabs-item-label {
+    color: #374151 !important;
+}
+
+/* 🔹 Hover on Inactive Tabs */
+.fi-tabs .fi-tabs-item:not(.fi-active):hover {
+    background-color: #f9fffc !important;
+    /* pale green */
+    border-color: #6ee7b7 !important;
+    /* soft green border */
+    color: #065f46 !important;
+    /* dark green text */
+}
+
+/* Hover label */
+.fi-tabs .fi-tabs-item:not(.fi-active):hover .fi-tabs-item-label {
+    color: #065f46 !important;
+}
+
+/* 🔹 Remove Filament's focus blue outline */
+.fi-tabs .fi-tabs-item:focus,
+.fi-tabs .fi-tabs-item:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.fi-ta-filters div:has(.fi-btn) {
+    text-align: center;
+}
+
+.fi-ta-filters div .fi-btn {
+    width: 50%;
+}
+
+th,
+td {
+    border-top: 1px solid rgb(234, 236, 240, 1);
+    border-bottom: 1px solid rgb(234, 236, 240, 1);
+    text-align: center;
+}
+
+td {
+    border: 1px solid rgb(234, 236, 240, 1);
+}
+
+td span,
+th span {
+    text-align: center;
+    margin: auto auto;
+    display: inline-block;
+}
+
+td div div {
+    display: flex;
+    text-align: center;
+}
+
+
+/***************************************************************/
+/*  ADDITIONAL CUSTOM STYLES header page LINE  */
+/***************************************************************/
+
+/***************************************************************/
+/*  HEADER & PAGE TITLE ENHANCEMENTS - AdminLTE Compatible     */
+/***************************************************************/
+
+/* Main Header Container - AdminLTE Style */
+.fi-header {
+    /* background-color: #ffffff !important; */
+    /* padding: 1.25rem 1.5rem !important; */
+    border-radius: 0.5rem !important;
+    /* box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; */
+    margin-bottom: 1.25rem !important;
+    /* border: 1px solid #dee2e6 !important; */
+}
+
+/* Breadcrumbs Container */
+.fi-breadcrumbs {
+    margin-bottom: 0.625rem !important;
+}
+
+/* .fi-breadcrumbs-list {
+    padding: 0.375rem 0.875rem !important;
+    background-color: #f8f9fa !important;
+    border-radius: 0.375rem !important;
+    display: inline-flex !important;
+} */
+
+.fi-breadcrumbs-item-label {
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    color: #6c757d !important;
+    transition: color 0.2s ease !important;
+}
+
+.fi-breadcrumbs-item a.fi-breadcrumbs-item-label:hover {
+    color: var(--adminlte-blue) !important;
+}
+
+.fi-breadcrumbs-item-separator {
+    color: #adb5bd !important;
+    opacity: 0.6 !important;
+}
+
+/* Page Heading - AdminLTE Style */
+.fi-header-heading {
+    font-size: 1.75rem !important;
+    /* font-weight: 400 !important; */
+    color: #495057 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* Action Button Area */
+.fi-header .fi-ac {
+    gap: 0.75rem !important;
+}
+
+.fi-modal-heading {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.fi-modal-description {
+    font-size: 16px;
+}
+
+.fi-modal-window {
+    background-color: rgba(242, 238, 251, 1);
+}
+
+/* Primary Action Button - AdminLTE Blue */
+
+.fi-btn-color-primary.fi-btn-outlined {
+    color: black !important;
+    font-weight: 700 !important;
+}
+
+.fi-btn-color-primary.fi-btn-outlined span {
+    color: black !important;
+    font-weight: 700 !important;
+}
+
+.ring-1 {
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+}
+
+.fi-btn-label {
+    font-weight: 700;
+}
+
+.fi-btn-label span {
+    font-weight: 700;
+}
+
+.modal-submit-full-width .fi-modal-footer-actions .fi-btn {
+    width: 100%;
+}
+
+.fi-fo-field-wrp-label span {
+    font-size: 16px;
+}
+
+.fi-header .fi-btn-color-primary,
+.fi-header .fi-btn.fi-color-primary {
+    background: var(--adminlte-purple) !important;
+    border: none !important;
+    border-radius: 0.375rem !important;
+    /* padding: 0.5rem 1rem !important; */
+    font-weight: 400 !important;
+    box-shadow: 0 2px 4px rgba(122, 87, 217, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-header .fi-btn-color-primary:hover,
+.fi-header .fi-btn.fi-color-primary:hover {
+    background: var(--adminlte-purple) !important;
+    box-shadow: 0 4px 8px rgba(122, 87, 217, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+.fi-header .fi-btn-color-primary:active,
+.fi-header .fi-btn.fi-color-primary:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 1px 2px rgba(122, 87, 217, 0.25) !important;
+}
+
+/* Button Icon */
+.fi-header .fi-btn-icon {
+    width: 1rem !important;
+    height: 1rem !important;
+    transition: transform 0.2s ease !important;
+}
+
+.fi-header .fi-btn:hover .fi-btn-icon {
+    transform: scale(1.1) !important;
+}
+
+/* Button Label */
+.fi-header .fi-btn-label {
+    font-size: 0.9375rem !important;
+}
+
+/* Search Input Styling */
+.fi-header input[type="search"],
+.fi-header .fi-input-wrapper input {
+    border: 1px solid #ced4da !important;
+    border-radius: 0.375rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.9375rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    background-color: #ffffff !important;
+}
+
+.fi-header input[type="search"]:focus,
+.fi-header .fi-input-wrapper input:focus {
+    border-color: var(--adminlte-blue) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15) !important;
+    outline: none !important;
+}
+
+/* Dark Mode Adjustments */
+.dark .fi-header {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+.dark .fi-breadcrumbs-list {
+    background-color: #374151 !important;
+}
+
+.dark .fi-breadcrumbs-item-label {
+    color: #9ca3af !important;
+}
+
+/* .dark .fi-header-heading {
+    color: #f3f4f6 !important;
+} */
+
+.dark .fi-header input[type="search"],
+.dark .fi-header .fi-input-wrapper input {
+    background-color: #374151 !important;
+    border-color: #4b5563 !important;
+    color: #f3f4f6 !important;
+}
+
+/***************************************************************/
+/*  SIDEBAR BADGE FIX - Show badges on hover                   */
+/***************************************************************/
+
+/* Ensure badges are always visible with proper styling */
+.fi-sidebar-item-button .fi-badge,
+.fi-sidebar-item-button .fi-sidebar-item-badge,
+.fi-sidebar-item-button [class*="badge"] {
+    background-color: var(--adminlte-blue) !important;
+    color: #ffffff !important;
+    padding: 0.125rem 0.5rem !important;
+    border-radius: 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    min-width: 1.25rem !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Badge on hover - invert colors */
+.fi-sidebar-item-button:hover .fi-badge,
+.fi-sidebar-item-button:hover .fi-sidebar-item-badge,
+.fi-sidebar-item-button:hover [class*="badge"] {
+    background-color: #ffffff !important;
+    color: var(--adminlte-blue) !important;
+    transform: scale(1.05) !important;
+}
+
+/* Badge on active state */
+.fi-sidebar-item.fi-active .fi-badge,
+.fi-sidebar-item.fi-active .fi-sidebar-item-badge,
+.fi-sidebar-item [aria-current="page"] .fi-badge,
+.fi-sidebar-item [aria-current="page"] .fi-sidebar-item-badge {
+    background-color: var(--adminlte-purple) !important;
+    color: #ffffff !important;
+}
+
+/* Dark mode badges */
+.dark .fi-sidebar-item-button .fi-badge,
+.dark .fi-sidebar-item-button .fi-sidebar-item-badge {
+    background-color: rgba(59, 130, 246, 0.9) !important;
+}
+
+.dark .fi-sidebar-item-button:hover .fi-badge,
+.dark .fi-sidebar-item-button:hover .fi-sidebar-item-badge {
+    background-color: #ffffff !important;
+    color: #3b82f6 !important;
+}
+
+/***************************************************************/
+/*  TABLE STYLING - AdminLTE Compatible                        */
+/***************************************************************/
+
+/* Table Container */
+.fi-ta-ctn {
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Table Header */
+.fi-ta-header-toolbar {
+    background-color: #f8f9fa !important;
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+/* Search Field in Table */
+.fi-ta-search-field .fi-input-wrp {
+    border-radius: 0.375rem !important;
+    border: 1px solid #ced4da !important;
+}
+
+.fi-ta-search-field .fi-input-wrp:focus-within {
+    border-color: var(--adminlte-blue) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15) !important;
+}
+
+/* Table Head */
+.fi-ta table thead {
+    background-color: #f8f9fa !important;
+}
+
+.fi-ta-header-cell {
+    font-weight: 600 !important;
+    color: #495057 !important;
+    font-size: 0.875rem !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.fi-ta-header-cell-label {
+    font-weight: 600 !important;
+}
+
+/* Table Body */
+.fi-ta-row {
+    transition: background-color 0.15s ease !important;
+}
+
+.fi-ta-row:hover {
+    background-color: #f8f9fa !important;
+}
+
+/* Table Cells */
+.fi-ta-cell {
+    font-size: 0.875rem !important;
+    color: #495057 !important;
+    padding: 0 !important;
+}
+
+/* .fi-ta-text-item-label {
+    font-size: 0.875rem !important;
+} */
+
+/* Action Buttons in Table */
+.fi-ta-actions {
+    gap: 0.5rem !important;
+}
+
+.fi-ta-actions .fi-link {
+    font-size: 0.8125rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-ta-actions .fi-link:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* View Button - Gray */
+.fi-ta-actions .fi-color-gray {
+    color: #6c757d !important;
+}
+
+.fi-ta-actions .fi-color-gray:hover {
+    color: #495057 !important;
+}
+
+/* .fi-ta-actions .fi-color-primary .fi-link-label,
+.fi-ta-actions .fi-color-primary span {
+    color: var(--adminlte-blue) !important;
+}
+
+.fi-ta-actions .fi-color-primary:hover .fi-link-icon,
+.fi-ta-actions .fi-color-primary:hover span {
+    color: #0056b3 !important;
+} */
+
+/* Delete Button - Danger Red */
+/* .fi-ta-actions .fi-color-danger .fi-link-icon {
+    color: var(--adminlte-red) !important;
+}
+
+.fi-ta-actions .fi-color-danger .fi-link-label,
+.fi-ta-actions .fi-color-danger span {
+    color: var(--adminlte-red) !important;
+}
+
+.fi-ta-actions .fi-color-danger:hover .fi-link-icon,
+.fi-ta-actions .fi-color-danger:hover span {
+    color: #bd2130 !important;
+} */
+
+/* Toggle Switch in Table */
+.fi-ta-toggle [role="switch"] {
+    transition: all 0.2s ease !important;
+}
+
+.fi-ta-toggle [role="switch"]:hover {
+    opacity: 0.9 !important;
+}
+
+/* Checkbox Styling */
+.fi-ta-selection-cell .fi-checkbox-input,
+.fi-ta-record-checkbox {
+    border: 1px solid #ced4da !important;
+    transition: all 0.2s ease !important;
+}
+
+.fi-ta-selection-cell .fi-checkbox-input:hover,
+.fi-ta-record-checkbox:hover {
+    border-color: var(--adminlte-blue) !important;
+}
+
+.fi-ta-actions .fi-dropdown-list span {
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Table Borders */
+.fi-ta table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.fi-ta tbody tr {
+    border-top: 1px solid #dee2e6 !important;
+}
+
+/* Bulk Actions Dropdown */
+.fi-dropdown-list {
+    border-radius: 0.375rem !important;
+}
+
+.fi-dropdown-list-item {
+    font-size: 0.875rem !important;
+    transition: background-color 0.15s ease !important;
+}
+
+/* Dark Mode Table Adjustments */
+.dark .fi-ta-ctn {
+    border-color: #374151 !important;
+}
+
+.dark .fi-ta-header-toolbar {
+    background-color: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+.dark .fi-ta table thead {
+    background-color: #1f2937 !important;
+}
+
+.dark .fi-ta-header-cell {
+    color: #f3f4f6 !important;
+}
+
+.dark .fi-ta-row:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .fi-ta-cell {
+    color: #e5e7eb !important;
+}
+
+/***************************************************************/
+/*  WIZARD PAGE                                   */
+/***************************************************************/
+
+.fi-fo-wizard.fi-contained {
+    background-color: transparent;
+}
+
+.fi-fo-wizard-header-step-icon-ctn {
+    /* color: rgba(57, 57, 57, 1); */
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    background: rgba(235, 230, 249, 1);
+}
+
+.fi-fo-wizard-header-step-indicator {
+    color: rgba(57, 57, 57, 1);
+    /* font-weight: 700; */
+    /* font-style: Bold; */
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    /* colr: rgba(235, 230, 249, 1); */
+}
+
+.fi-fo-wizard-header-step-label {
+    color: rgba(57, 57, 57, 1);
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    vertical-align: middle;
+
+}
+
+.fi-fo-wizard-header-step.fi-active .fi-fo-wizard-header-step-icon-ctn {
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    background: rgba(122, 87, 217, 1);
+}
+
+.fi-fo-wizard-header-step.fi-active .fi-fo-wizard-header-step-indicator {
+    color: rgba(255, 255, 255, 1);
+    /* font-weight: 700; */
+    /* font-style: Bold; */
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    /* colr: rgba(235, 230, 249, 1); */
+}
+
+.fi-fo-wizard-header-step.fi-completed .fi-fo-wizard-header-step-icon-ctn {
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    background: rgba(195, 179, 238, 1);
+    border: rgba(169, 146, 230, 0.4);
+}
+
+.fi-fo-wizard-header-step.fi-completed .fi-fo-wizard-header-step-indicator {
+    color: rgba(234, 228, 249, 1);
+    /* font-weight: 700; */
+    /* font-style: Bold; */
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: right;
+    /* colr: rgba(235, 230, 249, 1); */
+}
+
+/***************************************************************/
+
+.fi-resource-class-packages .flex:first {
+    /* padding-top: 1rem; */
+}
+
+.fi-ta-filters-above-content-ctn .fi-link.fi-color-custom.fi-color-danger {}
+
+.button-grid .fi-btn {
+    width: 100% !important;
+    /* text-wrap-mode: nowrap; */
+}
+
+.fi-btn:not(.normal-btn) {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.fi-btn-label {
+    font-size: 16px;
+}
+
+/***************************************************************/
+/*  RESPONSIVE ADJUSTMENTS                                      */
+/***************************************************************/
+
+@media (max-width: 640px) {
+    .fi-header {
+        padding: 1rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .fi-header-heading {
+        font-size: 1.5rem !important;
+    }
+
+    .fi-header .fi-btn {
+        font-size: 0.875rem !important;
+        padding: 0.5rem 0.875rem !important;
+    }
+
+    .fi-ta-header-cell {
+        font-size: 0.8125rem !important;
+        padding: 0.625rem 0.75rem !important;
+    }
+
+    .fi-ta-cell {
+        font-size: 0.8125rem !important;
+    }
+}
+
+/***************************************************************/
+/*  LOADING SPINNER - AdminLTE Style                           */
+/***************************************************************/
+
+.fi-btn .animate-spin {
+    animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+
+/* ====================================================================== */
+.filament-tables-table .filament-tables-action svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #000 !important;
+    fill: none !important;
+}
+
+
+/*
+--------------------------------------------------------------------*/
+
+/* Target the main fi-ta-actions container */
+/* .fi-ta-actions:has(> .fi-dropdown > .fi-dropdown-trigger > button.action_group) {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    z-index: 1000 !important;
+    padding: 1rem !important;
+    background: transparent !important;
+} */
+
+.fi-ta-actions:has(> .fi-dropdown > .fi-dropdown-trigger > button.action_group) {
+    display: flex !important;
+    align-items: center !important;
+    /* vertical centering */
+    justify-content: end !important;
+    /* right align */
+    height: 100% !important;
+    /* fill height */
+    /* width: 5% !important; */
+    position: relative;
+    top: -50px;
+}
+
+.action_group {
+    border: 2px solid rgb(241, 226, 226);
+
+}
+
+.fieldset .fi-fo-field-wrp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.fieldset .fi-fo-checkbox {
+    flex: 1 1 30%;
+    min-width: 200px;
+}
+
+
+/* .fi-fo-wizard-header {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    counter-reset: step;
+    padding: 2rem 0;
+} */
+
+/*
+.fi-fo-wizard-header-step-separator {
+    display: none !important;
+}
+
+
+.fi-fo-wizard-header::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    width: 90%;
+    height: 3px;
+    background-color: #e5e7eb;
+    transform: translateY(-50%);
+    z-index: 0;
+    border-radius: 2px;
+}
+
+
+.fi-fo-wizard-header::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    height: 3px;
+    background-color: #2563eb;
+    transform: translateY(-50%);
+    z-index: 1;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+
+.fi-fo-wizard-header[data-step='1']::after { width: 0%; }
+.fi-fo-wizard-header[data-step='2']::after { width: 33%; }
+.fi-fo-wizard-header[data-step='3']::after { width: 66%; }
+.fi-fo-wizard-header[data-step='4']::after { width: 100%; }
+
+
+.fi-fo-wizard-header-step-icon-ctn {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+
+.fi-fo-wizard-header-step.fi-active .fi-fo-wizard-header-step-icon-ctn {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #fff;
+}
+
+
+.fi-fo-wizard-header-step.fi-completed .fi-fo-wizard-header-step-icon-ctn {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+
+.fi-fo-wizard-header-step:not(.fi-active):not(.fi-completed) .fi-fo-wizard-header-step-icon-ctn {
+    background-color: #f9fafb;
+    color: #9ca3af;
+}
+
+
+.fi-fo-wizard-header-step-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+
+.fi-fo-wizard-header-step.fi-active .fi-fo-wizard-header-step-label {
+    color: #2563eb;
+} */
+.fc-toolbar-chunk .date {
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.fc-toolbar-chunk button {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.fc-toolbar-chunk button span {
+    color: #111 !important;
+}
+
+.fc-toolbar-chunk>div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.fc-toolbar-chunk button {
+    background-color: transparent !important;
+    color: #111 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.fc-timegrid-col-frame .fc-timegrid-event-harness.fc-timegrid-event-harness-inset {
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    position: absolute;
+    /* بيكون كده أصلاً في FullCalendar */
+    box-sizing: border-box;
+}
+
+.filament-fullcalendar .fc-toolbar-title {
+    font-size: 16px !important;
+}

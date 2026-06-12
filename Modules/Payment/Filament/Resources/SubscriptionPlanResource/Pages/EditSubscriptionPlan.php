@@ -1,0 +1,24 @@
+<?php
+
+namespace Modules\Payment\Filament\Resources\SubscriptionPlanResource\Pages;
+
+use Modules\Payment\Filament\Resources\SubscriptionPlanResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditSubscriptionPlan extends EditRecord
+{
+    protected static string $resource = SubscriptionPlanResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\DeleteAction::make(),
+        ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+} 

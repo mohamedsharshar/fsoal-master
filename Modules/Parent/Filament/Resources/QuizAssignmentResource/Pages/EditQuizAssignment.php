@@ -1,0 +1,20 @@
+<?php
+
+namespace Modules\Parent\Filament\Resources\QuizAssignmentResource\Pages;
+
+use Modules\Student\Filament\Resources\QuizAssignmentResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditQuizAssignment extends EditRecord
+{
+    protected static string $resource = QuizAssignmentResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\ViewAction::make(),
+            Actions\DeleteAction::make(),
+        ];
+    }
+}

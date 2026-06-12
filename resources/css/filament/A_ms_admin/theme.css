@@ -1,0 +1,30 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@source '../../../../vendor/guava/filament-modal-relation-managers/resources/**/*';
+
+@config 'tailwind.config.js';
+
+
+.fi-sidebar-nav {
+    @apply bg-white 
+    shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10
+}
+
+.fi-sidebar-header {
+    @apply relative
+}
+
+.fi-layout{
+    @apply bg-[#fbfbff]
+}
+
+.fi-sidebar-item-button {
+    @apply hover:bg-violet-50
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-button {
+    @apply bg-violet-50
+}
+
+.fi-quiz-take-preview .fi-section-content {
+    @apply grid grid-cols-2
+}

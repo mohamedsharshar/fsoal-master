@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/userauth",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Userauth\\": "Modules/Userauth/",
+            "Modules\\Userauth\\Database\\Factories\\": "database/factories/",
+            "Modules\\Userauth\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Userauth\\Tests\\": "tests/"
+        }
+    }
+}

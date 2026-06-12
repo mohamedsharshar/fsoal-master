@@ -1,0 +1,11 @@
+{
+    "name": "Userauth",
+    "alias": "userauth",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Userauth\\Providers\\UserauthServiceProvider"
+    ],
+    "files": []
+}
