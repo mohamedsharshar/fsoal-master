@@ -34,7 +34,8 @@ class TeacherAvailabilitySeeder extends Seeder
           $user_subject = UserCurriculumSubject::create([
             'user_id' => $teacher->id,
             'curriculum_id' => $curriculum->id,
-            'subject_id' => collect([1, 2, 3])->random(1)->first(), // Assuming subjects are 1, 2, and 3
+            'stage_id' => 1,
+            'lang_id' => 1,
         ]);          
 
         
@@ -53,8 +54,8 @@ class TeacherAvailabilitySeeder extends Seeder
             // Availability from now to 2 months ahead
             $availability = TeacherAvailability::create([
                 'teacher_id' => $teacher->id,
-                'start_date' => now()->toDateString(),
-                'end_date' => now()->addMonths(2)->toDateString(),
+                'starts_at' => now(),
+                'ends_at' => now()->addMonths(2),
                 'is_active' => 1,
                 
             ]);

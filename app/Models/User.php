@@ -131,7 +131,7 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
 
     public function chats()
     {
-        return $this->belongsToMany(User::class, 'chat_user');
+        return $this->belongsToMany(Chat::class, 'chat_user');
     }
 
     public function getAverageRatingAttribute()

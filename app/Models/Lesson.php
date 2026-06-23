@@ -163,8 +163,10 @@ public function getStatusAttribute($value)
 protected $casts = [
     'start_time' => 'datetime',
     'end_time' => 'datetime',
-        'allow_record' => 'boolean',
-
+    'allow_record' => 'boolean',
+    'student_link' => 'json',
+    'teacher_link' => 'json',
+    'record_url' => 'json',
 ];
 
 

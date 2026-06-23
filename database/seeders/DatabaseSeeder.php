@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         $this->call(UserBalanceSeeder::class);
         $this->call(UserPlans::class);
         $this->call(Tickets::class);
+        $this->call(FullDummyDataSeeder::class);
 
 
     }
