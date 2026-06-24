@@ -115,7 +115,7 @@ class FullDummyDataSeeder extends Seeder
         }
 
         $students = [];
-        for ($i = 1; $i <= 10; $i++) {
+        for ($i = 1; $i <= 20; $i++) {
             $parent = $parents[$i % 5];
             $student = User::firstOrCreate(
                 ['email' => "student{$i}@gmail.com"],
@@ -554,164 +554,162 @@ class FullDummyDataSeeder extends Seeder
         ]);
 
         // 17. Classes / Courses (TeacherGroup model)
-        // A course/package
-        $packageGroup = TeacherGroup::create([
-            'title' => 'الفيزياء المتقدمة للمرحلة الثانوية - Advanced Physics for High School',
-            'slug' => 'advanced-physics-high-school',
-            'banner_path' => 'banners/physics.jpg',
-            'subject_id' => $physics->id,
-            'grade_level_id' => $high->id,
-            'language' => 'ar',
-            'duration_minutes' => 60,
-            'is_recurring' => true,
-            'recurrence_pattern' => 'weekly',
-            'short_description' => 'دورة مكثفة تغطي كامل منهج الفيزياء للصف الثالث الثانوي بشرح مبسط وتفاعلي. - Intensive course covering the full high school Physics curriculum.',
-            'is_free' => false,
-            'price_per_student' => 250.00,
-            'currency' => 'SAR',
-            'min_students' => 1,
-            'max_students' => 15,
-            'status' => 'published',
-            'teacher_id' => $teachers->first()->id,
-            'curriculum_id' => $currSa->id,
-            'type' => 'package',
-            'start_date' => now()->toDateString(),
-            'end_date' => now()->addMonths(1)->toDateString(),
-            'published_at' => now(),
-            'session_times' => json_encode([
-                ['day' => 'sat', 'start_time' => '16:00', 'end_time' => '17:00'],
-                ['day' => 'tue', 'start_time' => '16:00', 'end_time' => '17:00']
-            ]),
-            'class_notes' => json_encode([
-                'ar' => 'الرجاء إحضار الدفتر الخاص وحاسبة علمية.',
-                'en' => 'Please bring your notebook and a scientific calculator.'
-            ])
-        ]);
-
-        // Units for the package course
-        $unit1 = ClassUnit::create([
-            'class_id' => $packageGroup->id,
-            'title' => 'الوحدة الأولى: الميكانيكا الكلاسيكية',
-            'description' => 'شرح وتطبيقات قوانين الحركة لنيوتن وحل مسائل القوة والاحتكاك والمستوى المائل',
-            'order' => 1,
-        ]);
-
-        // Link Lesson Plan to the unit
-        $lessonPlan->update(['class_unit_id' => $unit1->id]);
-
-        // A group class (scheduled session)
-        $classGroup = TeacherGroup::create([
-            'title' => 'حصة مراجعة ليلة الامتحان في الكيمياء العضوية - Organic Chemistry Exam Review Session',
-            'slug' => 'organic-chemistry-exam-review',
-            'banner_path' => 'banners/chemistry.jpg',
-            'subject_id' => $chemistry->id,
-            'grade_level_id' => $middle->id,
-            'language' => 'ar',
-            'duration_minutes' => 90,
-            'short_description' => 'حصة واحدة مخصصة لمراجعة جميع تفاعلات الكيمياء العضوية وحل امتحانات سابقة. - Single session dedicated to reviewing organic chemistry reactions.',
-            'is_free' => false,
-            'price_per_student' => 60.00,
-            'currency' => 'SAR',
-            'min_students' => 1,
-            'max_students' => 10,
-            'status' => 'published',
-            'teacher_id' => $teachers->count() > 1 ? $teachers[1]->id : $teachers->first()->id,
-            'curriculum_id' => $currEg->id,
-            'type' => 'class',
-            'class_start_time' => now()->addDays(2)->toDateTimeString(),
-            'class_duration' => 90,
-            'published_at' => now(),
-        ]);
-
-        // 18. Enrollments & WaitLists
-        foreach ($students as $index => $student) {
-            Enrollment::create([
-                'student_id' => $student->id,
-                'group_id' => $packageGroup->id,
-                'teacher_id' => $packageGroup->teacher_id,
-                'status' => 'confirmed',
-                'joined_at' => now(),
-                'confirmed_at' => now(),
+        $allGroups = [];
+        foreach ($teachers as $t) {
+            // A course/package
+            $packageGroup = TeacherGroup::create([
+                'title' => 'الفيزياء المتقدمة للمرحلة الثانوية - Advanced Physics for High School',
+                'slug' => 'advanced-physics-high-school-' . $t->id,
+                'banner_path' => 'banners/physics.jpg',
+                'subject_id' => $physics->id,
+                'grade_level_id' => $high->id,
+                'language' => 'ar',
+                'duration_minutes' => 60,
+                'is_recurring' => true,
+                'recurrence_pattern' => 'weekly',
+                'short_description' => 'دورة مكثفة تغطي كامل منهج الفيزياء للصف الثالث الثانوي بشرح مبسط وتفاعلي.',
+                'is_free' => false,
+                'price_per_student' => 250.00,
+                'currency' => 'SAR',
+                'min_students' => 1,
+                'max_students' => 15,
+                'status' => 'published',
+                'teacher_id' => $t->id,
+                'curriculum_id' => $currSa->id,
+                'type' => 'package',
+                'start_date' => now()->toDateString(),
+                'end_date' => now()->addMonths(1)->toDateString(),
+                'published_at' => now(),
+                'session_times' => json_encode([
+                    ['day' => 'sat', 'start_time' => '16:00', 'end_time' => '17:00'],
+                    ['day' => 'tue', 'start_time' => '16:00', 'end_time' => '17:00']
+                ]),
+                'class_notes' => json_encode([
+                    'ar' => 'الرجاء إحضار الدفتر الخاص وحاسبة علمية.',
+                    'en' => 'Please bring your notebook and a scientific calculator.'
+                ])
             ]);
 
-            if ($index < 5) {
-                Enrollment::create([
-                    'student_id' => $student->id,
-                    'group_id' => $classGroup->id,
-                    'teacher_id' => $classGroup->teacher_id,
-                    'status' => 'confirmed',
-                    'joined_at' => now(),
-                    'confirmed_at' => now(),
-                ]);
-            } else {
-                WaitList::create([
-                    'student_id' => $student->id,
-                    'group_id' => $classGroup->id,
-                    'joined_at' => now(),
-                ]);
+            $unit1 = ClassUnit::create([
+                'class_id' => $packageGroup->id,
+                'title' => 'الوحدة الأولى: الميكانيكا الكلاسيكية',
+                'description' => 'شرح وتطبيقات قوانين الحركة لنيوتن وحل مسائل القوة والاحتكاك والمستوى المائل',
+                'order' => 1,
+            ]);
+
+            // A group class (scheduled session)
+            $classGroup = TeacherGroup::create([
+                'title' => 'حصة مراجعة ليلة الامتحان في الكيمياء العضوية - Organic Chemistry Exam Review',
+                'slug' => 'organic-chemistry-exam-review-' . $t->id,
+                'banner_path' => 'banners/chemistry.jpg',
+                'subject_id' => $chemistry->id,
+                'grade_level_id' => $middle->id,
+                'language' => 'ar',
+                'duration_minutes' => 90,
+                'short_description' => 'حصة واحدة مخصصة لمراجعة جميع تفاعلات الكيمياء العضوية وحل امتحانات سابقة.',
+                'is_free' => false,
+                'price_per_student' => 60.00,
+                'currency' => 'SAR',
+                'min_students' => 1,
+                'max_students' => 10,
+                'status' => 'published',
+                'teacher_id' => $t->id,
+                'curriculum_id' => $currEg->id,
+                'type' => 'class',
+                'class_start_time' => now()->addDays(2)->toDateTimeString(),
+                'class_duration' => 90,
+                'published_at' => now(),
+            ]);
+
+            $allGroups[] = $packageGroup;
+            $allGroups[] = $classGroup;
+        }
+
+        // 18. Enrollments & WaitLists
+        foreach ($allGroups as $group) {
+            foreach ($students as $index => $student) {
+                // Enroll only half the students in each group to vary it
+                if ($index % 2 == 0) {
+                    Enrollment::create([
+                        'student_id' => $student->id,
+                        'group_id' => $group->id,
+                        'teacher_id' => $group->teacher_id,
+                        'status' => 'confirmed',
+                        'joined_at' => now(),
+                        'confirmed_at' => now(),
+                    ]);
+                } else if ($group->type == 'class' && $index % 3 == 0) {
+                    WaitList::create([
+                        'student_id' => $student->id,
+                        'group_id' => $group->id,
+                        'joined_at' => now(),
+                    ]);
+                }
             }
         }
 
         // 19. Lessons (live, scheduled, ended)
-        // An ended lesson
-        $endedLesson = Lesson::create([
-            'student_id' => $students[0]->id,
-            'teacher_id' => $teachers->first()->id,
-            'subject_id' => $physics->id,
-            'meeting_id' => 'bbb-ended-' . time(),
-            'meeting_name' => 'درس الفيزياء المنتهي',
-            'moderator_pw' => 'modpw123',
-            'attendee_pw' => 'attpw123',
-            'record' => true,
-            'student_link' => '#',
-            'teacher_link' => '#',
-            'status' => 'ended',
-            'start_time' => now()->subDays(2)->toDateTimeString(),
-            'end_time' => now()->subDays(2)->addHours(1)->toDateTimeString(),
-            'duration' => 60,
-        ]);
+        foreach ($teachers as $tIndex => $t) {
+            // An ended lesson
+            $endedLesson = Lesson::create([
+                'student_id' => $students[($tIndex) % count($students)]->id,
+                'teacher_id' => $t->id,
+                'subject_id' => $physics->id,
+                'meeting_id' => 'bbb-ended-' . $t->id . '-' . time(),
+                'meeting_name' => 'درس الفيزياء المنتهي',
+                'moderator_pw' => 'modpw123',
+                'attendee_pw' => 'attpw123',
+                'record' => true,
+                'student_link' => '#',
+                'teacher_link' => '#',
+                'status' => 'ended',
+                'start_time' => now()->subDays(2)->toDateTimeString(),
+                'end_time' => now()->subDays(2)->addHours(1)->toDateTimeString(),
+                'duration' => 60,
+            ]);
 
-        LessonNote::create([
-            'lesson_id' => $endedLesson->id,
-            'user_id' => $teachers->first()->id,
-            'note' => 'طالب مجتهد جداً ولديه استيعاب سريع للقوانين.',
-        ]);
+            LessonNote::create([
+                'lesson_id' => $endedLesson->id,
+                'user_id' => $t->id,
+                'note' => 'طالب مجتهد جداً ولديه استيعاب سريع للقوانين.',
+            ]);
 
-        // A scheduled lesson (upcoming)
-        $upcomingLesson = Lesson::create([
-            'student_id' => $students[1]->id,
-            'teacher_id' => $teachers->first()->id,
-            'subject_id' => $physics->id,
-            'meeting_id' => 'bbb-sched-' . time(),
-            'meeting_name' => 'درس الفيزياء القادم',
-            'moderator_pw' => 'modpw123',
-            'attendee_pw' => 'attpw123',
-            'record' => true,
-            'student_link' => '#',
-            'teacher_link' => '#',
-            'status' => 'scheduled',
-            'start_time' => now()->addDays(1)->toDateTimeString(),
-            'end_time' => now()->addDays(1)->addHours(1)->toDateTimeString(),
-            'duration' => 60,
-        ]);
+            // A scheduled lesson (upcoming)
+            $upcomingLesson = Lesson::create([
+                'student_id' => $students[($tIndex + 1) % count($students)]->id,
+                'teacher_id' => $t->id,
+                'subject_id' => $physics->id,
+                'meeting_id' => 'bbb-sched-' . $t->id . '-' . time(),
+                'meeting_name' => 'درس الفيزياء القادم',
+                'moderator_pw' => 'modpw123',
+                'attendee_pw' => 'attpw123',
+                'record' => true,
+                'student_link' => '#',
+                'teacher_link' => '#',
+                'status' => 'scheduled',
+                'start_time' => now()->addDays(1)->toDateTimeString(),
+                'end_time' => now()->addDays(1)->addHours(1)->toDateTimeString(),
+                'duration' => 60,
+            ]);
 
-        // A live lesson (now)
-        Lesson::create([
-            'student_id' => $students[2]->id,
-            'teacher_id' => $teachers->first()->id,
-            'subject_id' => $physics->id,
-            'meeting_id' => 'bbb-live-' . time(),
-            'meeting_name' => 'درس الفيزياء المباشر الآن',
-            'moderator_pw' => 'modpw123',
-            'attendee_pw' => 'attpw123',
-            'record' => true,
-            'student_link' => '#',
-            'teacher_link' => '#',
-            'status' => 'live',
-            'start_time' => now()->toDateTimeString(),
-            'end_time' => now()->addHours(1)->toDateTimeString(),
-            'duration' => 60,
-        ]);
+            // A live lesson (now)
+            Lesson::create([
+                'student_id' => $students[($tIndex + 2) % count($students)]->id,
+                'teacher_id' => $t->id,
+                'subject_id' => $physics->id,
+                'meeting_id' => 'bbb-live-' . $t->id . '-' . time(),
+                'meeting_name' => 'درس الفيزياء المباشر الآن',
+                'moderator_pw' => 'modpw123',
+                'attendee_pw' => 'attpw123',
+                'record' => true,
+                'student_link' => '#',
+                'teacher_link' => '#',
+                'status' => 'live',
+                'start_time' => now()->toDateTimeString(),
+                'end_time' => now()->addHours(1)->toDateTimeString(),
+                'duration' => 60,
+            ]);
+        }
 
         // 20. Quiz Assignments & Attempts
         $assignment = QuizAssignment::create([

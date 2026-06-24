@@ -154,9 +154,9 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
 
     public function uniqueLearners()
     {
-        return $this->private_classes()
-            ->select('student_id')
-            ->distinct('student_id');
+        return $this->hasManyThrough(Enrollment::class, TeacherGroup::class, 'teacher_id', 'group_id')
+            ->select('enrollments.student_id')
+            ->distinct();
     }
 
     public function getUserRatingCountAttribute()
@@ -432,5 +432,13 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
             //\Mail::to($user->email)->send(new \App\Mail\UserNeedsReviewMail($user));
             //}
         });
+    }
+
+    /**
+     * Get the entity's notifications.
+     */
+    public function notifications()
+    {
+        return $this->morphMany(FilamentNotification::class, 'notifiable')->orderBy('created_at', 'desc');
     }
 }

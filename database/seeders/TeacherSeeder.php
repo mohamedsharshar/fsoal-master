@@ -28,25 +28,24 @@ class TeacherSeeder extends Seeder
         ];
 
         foreach ($teachers as $teacher) {
-            DB::table('users')->insert([
-                'name' => $teacher['name'],
-                'name_en' => $teacher['name_en'],
-                'email' => $teacher['email'],
-                'password' => Hash::make('12345678'),
-                'role_id' => 3,
-                'gender' => $teacher['gender'],
-                'status' => 'active',
-                'is_active' => 'Y',
-                'type' => 'teacher',
-                'parent_id' => 0,
-                'register_steps' => 8,
-                'about' => json_encode(['ar' => 'نبذة عن المدرس', 'en' => 'About the teacher']),
-                //'headline' => json_encode(['ar' => 'مدرس مادة', 'en' => 'Subject Teacher']),
-                'feedback' => json_encode([]),
-                'remember_token' => Str::random(10),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            \App\Models\User::firstOrCreate(
+                ['email' => $teacher['email']],
+                [
+                    'name' => $teacher['name'],
+                    'name_en' => $teacher['name_en'],
+                    'password' => Hash::make('12345678'),
+                    'role_id' => 3,
+                    'gender' => $teacher['gender'],
+                    'status' => 'active',
+                    'is_active' => 'Y',
+                    'type' => 'teacher',
+                    'parent_id' => 0,
+                    'register_steps' => 8,
+                    'about' => ['ar' => 'نبذة عن المدرس', 'en' => 'About the teacher'],
+                    'feedback' => [],
+                    'remember_token' => Str::random(10),
+                ]
+            );
         }
     }
 }

@@ -18,32 +18,30 @@ class UsersSeeder extends Seeder
         ];
 
         foreach ($roles as $roleId => $roleName) {
-            $user = User::create([
-                'name' => $roleName . ' User',
-                'email' => strtolower($roleName) . '@gmail.com',
-                'type' => $roleId === 1 ? 'super_admin' : ($roleId === 2 ? 'admin' : ($roleId === 3 ? 'teacher' : ($roleId === 4 ? 'student' : 'parent'))),
-                //  'password' => Hash::make('12345678'),
-                //'password' => Hash::make('puresoft@'.date('nY'.'"')),
-                'password' => Hash::make('puresoft@' . date('nY') . '"'),
-                'about' => 'This is a ' . $roleName . ' user.(about)',
-                'headline' => 'Hello, I am a ' . $roleName . ' user.(headline)',
-                'gender' => 'male',
-                'intro_video' => 'm.mp4',
-                'phone' => '010' . rand(10000000, 99999999), // Random phone number
-                'role_id' => $roleId,
-            ]);
+            $user = User::firstOrCreate(
+                ['email' => strtolower($roleName) . '@gmail.com'],
+                [
+                    'name' => $roleName . ' User',
+                    'type' => $roleId === 1 ? 'super_admin' : ($roleId === 2 ? 'admin' : ($roleId === 3 ? 'teacher' : ($roleId === 4 ? 'student' : 'parent'))),
+                    'password' => Hash::make('puresoft@' . date('nY') . '"'),
+                    'about' => 'This is a ' . $roleName . ' user.(about)',
+                    'headline' => 'Hello, I am a ' . $roleName . ' user.(headline)',
+                    'gender' => 'male',
+                    'intro_video' => 'm.mp4',
+                    'phone' => '010' . rand(10000000, 99999999), // Random phone number
+                    'role_id' => $roleId,
+                ]
+            );
 
-
-
-            $details = UserDetail::create([
-                'user_id' => $user->id,
-                'notes' => 'This is a ' . $roleName . ' user.(notes)',
-                'bio'  => 'This is a ' . $roleName . ' user.(bio)',
-                'address' => 'This is a ' . $roleName . ' user.(address)',
-                'bank_name' => 'This is a ' . $roleName . ' user.(bank_name)',
-
-
-            ]);
+            $details = UserDetail::updateOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'notes' => 'This is a ' . $roleName . ' user.(notes)',
+                    'bio'  => 'This is a ' . $roleName . ' user.(bio)',
+                    'address' => 'This is a ' . $roleName . ' user.(address)',
+                    'bank_name' => 'This is a ' . $roleName . ' user.(bank_name)',
+                ]
+            );
         }
     }
 }
