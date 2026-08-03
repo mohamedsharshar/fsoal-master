@@ -13,7 +13,7 @@ class RouteTest extends TestCase
         // Suppress exception handling to get actual error
         // $this->withoutExceptionHandling();
         
-        $user = User::first(); // Super admin
+        $user = User::factory()->create();
         
         $routes = Route::getRoutes();
         $failed = [];
