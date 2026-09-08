@@ -14,16 +14,16 @@ class StudentPanelAccessTest extends TestCase
     {
         $student = $this->createStudent();
 
-        $response = $this->actingAs($student)->get('/student');
+        $response = $this->actingAs($student)->get('/userprofile');
 
         $response->assertStatus(200);
-        $response->assertSeeLivewire('filament.student.pages.dashboard');
+        $response->assertSeeLivewire('filament.userprofile.pages.dashboard');
     }
 
     public function test_student_panel_redirects_unauthenticated(): void
     {
-        $response = $this->get('/student');
+        $response = $this->get('/userprofile');
 
-        $response->assertRedirect(route('filament.student.auth.login'));
+        $response->assertRedirect(route('filament.userprofile.auth.login'));
     }
 }

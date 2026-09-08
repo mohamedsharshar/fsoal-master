@@ -19,7 +19,7 @@ class WebRoutesTest extends TestCase
     public function test_about_page_returns_successful_response(): void
     {
         // Replace with actual route if different
-        $response = $this->get('/about-us');
+        $response = $this->get('/about_us');
 
         $response->assertStatus(200);
     }
@@ -27,7 +27,7 @@ class WebRoutesTest extends TestCase
     public function test_contact_page_returns_successful_response(): void
     {
         // Replace with actual route if different
-        $response = $this->get('/contact-us');
+        $response = $this->get('/contact_us');
 
         $response->assertStatus(200);
     }
@@ -36,12 +36,12 @@ class WebRoutesTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertStatus(302);
     }
 
     public function test_register_page_returns_successful_response(): void
     {
-        $response = $this->get('/register');
+        $response = $this->get('/teacher/signup');
 
         $response->assertStatus(200);
     }

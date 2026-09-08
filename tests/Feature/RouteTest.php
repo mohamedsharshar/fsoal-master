@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 
 class RouteTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_all_get_routes()
     {
         // Suppress exception handling to get actual error

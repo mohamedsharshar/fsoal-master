@@ -30,7 +30,7 @@ class MigrationTest extends TestCase
     {
         $this->assertTrue(Schema::hasTable('teacher_groups'));
         $this->assertTrue(Schema::hasColumns('teacher_groups', [
-            'id', 'teacher_id', 'price', 'status'
+            'id', 'teacher_id', 'price_per_student', 'status'
         ]));
     }
 }
