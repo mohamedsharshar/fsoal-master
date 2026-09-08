@@ -200,10 +200,7 @@ class User extends Authenticatable implements FilamentUser, HasMedia, Auditable,
         return $this->belongsToMany(Skill::class, 'teacher_skill', 'user_id', 'skill_id');
     }
 
-    protected $casts = [
-        'details' => 'object',
-        'documents' => 'array',
-    ];
+    // Note: casts are defined in the casts() method above (line 71-79)
 
     // public function canAccessPanel($panel): bool
     // {
